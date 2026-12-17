@@ -3,8 +3,10 @@
 # 1. Folder where we install (standard for Linux/macOS)
 INSTALL_DIR="$HOME/.local/bin"
 JAR_PATH="$INSTALL_DIR/my_data_library.jar"
-DOWNLOAD_URL="https://github.com/MykhailoMatichak/my_data_library/releases/download/v.1.0.0/my_data_library-0.0.1-SNAPSHOT.jar"
-
+DOWNLOAD_URL=$(curl -s https://api.github.com/repos/MykhailoMatichak/my_data_library/releases/latest \
+  | grep browser_download_url \
+  | grep '\.jar' \
+  | cut -d '"' -f 4)
 # 2. Create the folder if it doesn't exist
 mkdir -p "$INSTALL_DIR"
 
