@@ -23,11 +23,11 @@ public class BooksMenu {
         boolean inSubMenu = true;
         while (inSubMenu) {
             System.out.println("""
-                    -- Книги --
-                    1. Показати всі
-                    2. Додати
-                    3. Видалити
-                    0. Назад
+                    -- Books --
+                    1. Show all
+                    2. Add
+                    3. Delete
+                    0. Back
                     """);
             int choice = consoleReader.readInt();
             switch (choice) {
@@ -35,7 +35,7 @@ public class BooksMenu {
                 case 2 -> addBook();
                 case 3 -> deleteBook();
                 case 0 -> inSubMenu = false;
-                default -> System.out.println("Невірний вибір.\n");
+                default -> System.out.println("Invalid choice.\n");
             }
         }
     }
@@ -59,23 +59,23 @@ public class BooksMenu {
     }
 
     public void addBook() {
-        System.out.print("Задайте назву книги: ");
+        System.out.print("Enter book name: ");
         String name = consoleReader.readString();
 
-        System.out.print("Задайте автора: ");
+        System.out.print("Enter author: ");
         String author = consoleReader.readString();
 
-        System.out.print("Задайте рік випуску: ");
+        System.out.print("Enter release year: ");
         int releaseYear = consoleReader.readInt();
 
-        System.out.print("Задайте кількість сторінок: ");
+        System.out.print("Enter number of pages: ");
         int pages = consoleReader.readInt();
 
-        System.out.print("Бажаєте додати коментар?(y/n): ");
+        System.out.print("Do you want to add a comment?(y/n): ");
         String answer = consoleReader.readString();
         String comment = null;
         if(answer.equalsIgnoreCase("y")){
-            System.out.print("Задайте коментар про книгу: ");
+            System.out.print("Enter comment about the book: ");
             comment = consoleReader.readString();
         }
 
@@ -92,14 +92,14 @@ public class BooksMenu {
 
     private void deleteBook() {
         List<Book> books = bookService.getAllBooks();
-        System.out.print("Введіть №: ");
-        int num =  consoleReader.readInt();
+        System.out.print("Enter number: ");
+        int num = consoleReader.readInt();
         if(num < 1 || num > books.size()) {
-            System.out.println("Невірний номер. Всього книг: " + books.size());
+            System.out.println("Invalid number. Total books: " + books.size());
             return;
         }
         Book book = books.get(num -1);
-        System.out.println("Книгу успішно видалено.");
+        System.out.println("Book deleted successfully.");
         bookService.deleteBook(book.getId());
     }
 }

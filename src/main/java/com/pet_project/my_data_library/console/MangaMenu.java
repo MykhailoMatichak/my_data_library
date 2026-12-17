@@ -23,11 +23,11 @@ public class MangaMenu {
         boolean inSubMenu = true;
         while(inSubMenu){
             System.out.println("""
-                    -- Манги --
-                    1. Показати всі
-                    2. Додати
-                    3. Видалити
-                    0. Назад
+                    -- Mangas --
+                    1. Show all
+                    2. Add
+                    3. Delete
+                    0. Back
                     """);
             int choice = consoleReader.readInt();
             switch(choice){
@@ -35,7 +35,7 @@ public class MangaMenu {
                 case 2 -> addManga();
                 case 3 -> deleteManga();
                 case 0 -> inSubMenu = false;
-                default -> System.out.println("Невірний вибір.\n");
+                default -> System.out.println("Invalid choice.\n");
             }
         }
     }
@@ -57,20 +57,20 @@ public class MangaMenu {
     }
 
     private void addManga() {
-        System.out.print("Задайте назву манги: ");
+        System.out.print("Enter manga name: ");
         String name = consoleReader.readString();
 
-        System.out.print("Задайте автора: ");
+        System.out.print("Enter author: ");
         String author = consoleReader.readString();
 
-        System.out.print("Задайте рік випуску: ");
+        System.out.print("Enter release year: ");
         int releaseYear = consoleReader.readInt();
 
-        System.out.print("Бажаєте додати коментар?(y/n): ");
+        System.out.print("Do you want to add a comment?(y/n): ");
         String answer = consoleReader.readString();
         String comment = null;
         if(answer.equalsIgnoreCase("y")){
-            System.out.print("Задайте коментар про мангу: ");
+            System.out.print("Enter comment about the manga: ");
             comment = consoleReader.readString();
         }
 
@@ -86,14 +86,14 @@ public class MangaMenu {
 
     private void deleteManga() {
         List<Manga> mangas = mangaService.getAllMangas();
-        System.out.print("Введіть №: ");
+        System.out.print("Enter number: ");
         int num = consoleReader.readInt();
         if (num < 1 || num > mangas.size()){
-            System.out.println("Невірний номер. Всього манг: " + mangas.size());
+            System.out.println("Invalid number. Total mangas: " + mangas.size());
         }
 
         Manga manga = mangas.get(num - 1);
-        System.out.println("Книгу успішно видалено.");
+        System.out.println("Book deleted successfully.");
         mangaService.deleteManga(manga.getId());
     }
 }

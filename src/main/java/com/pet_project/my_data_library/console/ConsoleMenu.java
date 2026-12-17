@@ -32,18 +32,18 @@ public class ConsoleMenu implements CommandLineRunner {
                 case 2 -> filmsMenu.menu();
                 case 3 -> mangaMenu.menu();
                 case 0 -> running = false;
-                default -> System.out.println("Невірний вибір, спробуй ще раз.\n");
+                default -> System.out.println("Incorrect choice, please try again.\n");
             }
         }
     }
 
     private void printMainMenu() {
         System.out.println("""
-                === Головне меню ===
-                1. Книги
-                2. Фільми
-                3. Манга
-                0. Вийти
+                === Main menu ===
+                1. Books
+                2. Films
+                3. Manga
+                0. Exit
                 """);
     }
 

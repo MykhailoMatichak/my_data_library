@@ -23,11 +23,11 @@ public class FilmsMenu {
         boolean inSubmenu = true;
         while (inSubmenu) {
             System.out.println("""
-                    -- Фільми --
-                    1. Показати всі
-                    2. Додати
-                    3. Видалити
-                    0. Назад
+                    -- Films --
+                    1. Show all
+                    2. Add
+                    3. Delete
+                    0. Back
                     """);
             int choice = consoleReader.readInt();
             switch (choice) {
@@ -35,7 +35,7 @@ public class FilmsMenu {
                 case 2 -> addFilm();
                 case 3 -> deleteFilm();
                 case 0 -> inSubmenu = false;
-                default -> System.out.println("Невірний вибір.\n");
+                default -> System.out.println("Invalid choice.\n");
             }
         }
     }
@@ -58,23 +58,23 @@ public class FilmsMenu {
     }
 
     private void addFilm() {
-        System.out.print("Задайте назву фільма: ");
+        System.out.print("Enter film name: ");
         String name = consoleReader.readString();
 
-        System.out.print("Задайте режисера: ");
+        System.out.print("Enter director: ");
         String director = consoleReader.readString();
 
-        System.out.print("Задайте рік випуску: ");
+        System.out.print("Enter release year: ");
         int releaseYear = consoleReader.readInt();
 
-        System.out.print("Задайте кількість хв : ");
+        System.out.print("Enter duration in minutes: ");
         int duration = consoleReader.readInt();
 
-        System.out.print("Бажаєте додати коментар?(y/n): ");
+        System.out.print("Do you want to add a comment?(y/n): ");
         String answer = consoleReader.readString();
         String comment = null;
         if(answer.equalsIgnoreCase("y")){
-            System.out.print("Задайте коментар про фільм: ");
+            System.out.print("Enter comment about the film: ");
             comment = consoleReader.readString();
         }
 
@@ -91,16 +91,16 @@ public class FilmsMenu {
 
     private void deleteFilm() {
         List<Film> films = filmService.getAllFilms();
-        System.out.print("Введіть №: ");
+        System.out.print("Enter number: ");
         int num = consoleReader.readInt();
         if(num < 1 || num > films.size()) {
-            System.out.println("Невірний номер. Всього фільмів: " + films.size());
+            System.out.println("Invalid number. Total films: " + films.size());
             return;
         }
 
         Film film = films.get(num - 1);
         filmService.deleteFilm(film.getId());
-        System.out.println("Фільм успішно видалено.");
+        System.out.println("Film deleted successfully.");
     }
 
 }

@@ -13,7 +13,7 @@ public class ConsoleReader {
             try {
                 return Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e)  {
-                System.out.println("Це не число. Спробуй ще.");
+                System.out.println("That’s not a number. Try again.");
             }
         }
     }
