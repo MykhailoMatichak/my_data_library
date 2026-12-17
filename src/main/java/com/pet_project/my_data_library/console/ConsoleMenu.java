@@ -4,10 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.util.Scanner;
-
-
-
 @Component
 public class ConsoleMenu implements CommandLineRunner {
 
@@ -19,6 +15,8 @@ public class ConsoleMenu implements CommandLineRunner {
     private MangaMenu mangaMenu;
     @Autowired
     private ConsoleReader consoleReader;
+    @Autowired
+    private GameMenu gameMenu;
 
     @Override
     public void run(String[] args) {
@@ -31,6 +29,7 @@ public class ConsoleMenu implements CommandLineRunner {
                 case 1 -> booksMenu.menu();
                 case 2 -> filmsMenu.menu();
                 case 3 -> mangaMenu.menu();
+                case 4 -> gameMenu.menu();
                 case 0 -> running = false;
                 default -> System.out.println("Incorrect choice, please try again.\n");
             }
@@ -43,6 +42,7 @@ public class ConsoleMenu implements CommandLineRunner {
                 1. Books
                 2. Films
                 3. Manga
+                4. Games
                 0. Exit
                 """);
     }
