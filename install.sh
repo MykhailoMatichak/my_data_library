@@ -3,10 +3,18 @@
 # 1. Folder where we install (standard for Linux/macOS)
 INSTALL_DIR="$HOME/.local/bin"
 JAR_PATH="$INSTALL_DIR/my_data_library.jar"
+
 DOWNLOAD_URL=$(curl -s https://api.github.com/repos/MykhailoMatichak/my_data_library/releases/latest \
   | grep browser_download_url \
-  | grep '\.jar' \
+  | grep 'my_data_library-.*\.jar' \
+  | grep -v 'plain' \
   | cut -d '"' -f 4)
+
+if [ -z "$DOWNLOAD_URL" ]; then
+    echo "❌ Error: Could not get the download URL from GitHub API."
+    exit 1
+fi
+
 # 2. Create the folder if it doesn't exist
 mkdir -p "$INSTALL_DIR"
 
